@@ -1,3 +1,4 @@
+import { useAutoPass } from "../../hooks/useAutoPass";
 import { useGameRoom } from "../../hooks/useGameRoom";
 import { Button } from "../ui/button";
 
@@ -14,6 +15,9 @@ export const ActionButtons = () => {
     pass,
     skipDobon,
   } = useGameRoom();
+
+  // パスするしかない場合は自動でパスする
+  useAutoPass();
 
   return (
     <div className="fixed bottom-[150px] right-4 flex gap-2">
