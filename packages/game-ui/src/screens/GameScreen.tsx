@@ -10,6 +10,7 @@ import {
 import { selectedCardIdsAtom } from "../atoms/selectedCardAtom";
 import { ActionButtons } from "../components/game/ActionButtons";
 import { CountdownOverlay } from "../components/game/CountdownOverlay";
+import { DeckRemainingAnnouncement } from "../components/game/DeckRemainingAnnouncement";
 import { FieldCard } from "../components/game/FieldCard";
 import { MyHand } from "../components/game/MyHand";
 import { EmptySeat, PlayerSeat } from "../components/game/PlayerSeat";
@@ -593,6 +594,12 @@ export const GameScreen = () => {
           </div>
         </div>
       )}
+
+      {/* 山札の残りが少なくなったときのアナウンス（表示のみ） */}
+      <DeckRemainingAnnouncement
+        deckCount={deckCount}
+        isPlaying={phase === "playing"}
+      />
 
       {/* レート倍率（山札の上。山札切れが続いて2倍以上になっているときだけ表示） */}
       {rateMultiplier > 1 && (
